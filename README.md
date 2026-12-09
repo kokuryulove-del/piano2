@@ -41,3 +41,36 @@ do
 done
 
 
+
+
+#!/bin/bash
+
+PORT=50000
+LOG="access.log"
+
+while true
+do
+    nc -l -p "$PORT" |
+    while read -r METHOD PATH VERSION
+    do
+        if [[ "$METHOD" == "GET" || "$METHOD" == "POST" ]]; then
+
+            DATE=$(date "+%Y-%m-%d %H:%M:%S")
+
+            IP=$(ss -tn state established "( sport = :$PORT )" |
+                awk 'NR > 1 {print $5}' |
+                head -n 1 |
+                cut -d ':' -f 1)
+
+            PATH_ONLY=${PATH%%\?*}
+
+            echo "$DATE $IP $PATH_ONLY" >> "$LOG"
+        fi
+
+        break
+    done
+done
+
+
+
+
