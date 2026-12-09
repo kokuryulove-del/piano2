@@ -1,1 +1,15 @@
-python3 -c 'print(bytearray(b"a"*32 + bytes.fromhex("1234abcd")))'
+
+#!/bin/bash
+
+while true
+do
+    ss -tn state established "( sport = :50000 )" |
+    tail -n +2 |
+    while read -r STATE RECV SEND LOCAL REMOTE
+    do
+        IP=${REMOTE%:*}
+        echo "$IP" >> access.log
+    done
+
+    sleep 1
+done
