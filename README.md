@@ -13,3 +13,6 @@ do
 
     sleep 1
 done
+
+
+echo "接続成功" | tee -a access.log
